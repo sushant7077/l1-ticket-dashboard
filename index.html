@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L1 Team Dashboard</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.card{
+    flex:1;
+    min-width:200px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+    text-align:center;
+}
+
+.card h2{
+    margin:0;
+    color:#0078d7;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:20px;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#0078d7;
+    color:white;
+}
+
+.top{
+    background:#d4edda;
+    font-weight:bold;
+}
+
+button{
+    padding:10px 20px;
+    background:#0078d7;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#005fa3;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎫 L1 Team Ticket Dashboard</h1>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Resolved Today</h3>
+        <h2 id="todayTotal">35</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Monthly Tickets</h3>
+        <h2 id="monthTotal">946</h2>
+    </div>
+
+    <div class="card">
+        <h3>Top Performer</h3>
+        <h2 id="topPerformer">Vikas</h2>
+    </div>
+</div>
+
+<table id="ticketTable">
+<thead>
+<tr>
+<th>Employee</th>
+<th>Today's Count</th>
+<th>Monthly Count</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Vikas</td>
+<td>12</td>
+<td>285</td>
+</tr>
+
+<tr>
+<td>Umesh</td>
+<td>10</td>
+<td>258</td>
+</tr>
+
+<tr>
+<td>Sagar</td>
+<td>8</td>
+<td>223</td>
+</tr>
+
+<tr>
+<td>Asif</td>
+<td>5</td>
+<td>180</td>
+</tr>
+</tbody>
+</table>
+
+<button onclick="findTopPerformer()">Calculate Top Performer</button>
+
+<script>
+function findTopPerformer() {
+
+let table = document.getElementById("ticketTable");
+let rows = table.rows;
+
+let max = 0;
+let winner = "";
+
+for(let i=1;i<rows.length;i++){
+
+let monthly = parseInt(rows[i].cells[2].innerText);
+
+if(monthly > max){
+    max = monthly;
+    winner = rows[i].cells[0].innerText;
+}
+}
+
+document.getElementById("topPerformer").innerText =
+winner + " (" + max + ")";
+}
+</script>
+
+</body>
+</html>
